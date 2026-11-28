@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import LogoMark from "./LogoMark";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 function Header() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
@@ -15,12 +16,6 @@ function Header() {
     { href: "#contact", label: t("contact.title") },
   ];
 
-  const languages = [
-    { code: "ru", label: "RU", flag: "🇷🇺", href: '/ru/' },
-    { code: "hy", label: "AM", flag: "🇦🇲", href: '/' },
-    { code: "en", label: "EN", flag: "🇬🇧", href: '/en/' },
-  ];
-
   return (
     <header className="sticky top-0 w-full bg-black border-b border-pink-500/20 shadow-md z-50">
       <div className="max-w-6xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
@@ -29,7 +24,7 @@ function Header() {
         </div>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center space-x-6">
+        <nav className="hidden lg:flex items-center space-x-5">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="text-white hover:text-pink-500 transition-colors font-medium">
               {link.label}
@@ -38,19 +33,8 @@ function Header() {
         </nav>
 
         {/* Language & CTA desktop */}
-        <div className="hidden md:flex items-center space-x-4">
-          {languages.map((lang) => (
-            <a
-              key={lang.code}
-              href={lang.href}
-              hrefLang={lang.code}
-              className="text-sm font-medium text-white hover:text-pink-500 transition-colors border border-transparent px-2 py-1 rounded inline-flex items-center gap-1"
-              aria-label={`Switch to ${lang.label}`}
-            >
-              <span aria-hidden="true">{lang.flag}</span>
-              <span>{lang.label}</span>
-            </a>
-          ))}
+        <div className="hidden lg:flex items-center space-x-3">
+          <LanguageSwitcher current={i18n.resolvedLanguage} />
           <a
             href="https://apnt.app/solo_beauty"
             className="px-4 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition font-semibold shadow-md border-2 border-pink-500/0 hover:border-pink-500"
@@ -62,7 +46,9 @@ function Header() {
         {/* Mobile menu button */}
         <button
           onClick={() => setMenuOpen((open) => !open)}
-          className="md:hidden text-white focus:outline-none"
+          className="lg:hidden text-white focus:outline-none"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
         >
           <svg
             className="h-6 w-6"
@@ -91,7 +77,7 @@ function Header() {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div className="md:hidden bg-black border-t border-pink-500/20">
+        <div className="lg:hidden bg-black border-t border-pink-500/20">
           <nav className="flex flex-col px-4 py-2 space-y-2">
             {navLinks.map((link) => (
               <a
@@ -110,20 +96,8 @@ function Header() {
             >
               {t("book")}
             </a>
-            <div className="flex items-center space-x-4 pt-2">
-              {languages.map((lang) => (
-                <a
-                  key={lang.code}
-                  href={lang.href}
-                  hrefLang={lang.code}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-sm font-medium text-white hover:text-pink-500 transition-colors border border-transparent px-2 py-1 rounded inline-flex items-center gap-1"
-                  aria-label={`Switch to ${lang.label}`}
-                >
-                  <span aria-hidden="true">{lang.flag}</span>
-                  <span>{lang.label}</span>
-                </a>
-              ))}
+            <div className="pt-2 pb-2">
+              <LanguageSwitcher current={i18n.resolvedLanguage} />
             </div>
           </nav>
         </div>

@@ -2,11 +2,11 @@ import React from 'react';
 import LogoMark from './components/LogoMark';
 import { serviceOverviews } from './seo/services.js';
 import PriceListCard from './components/PriceListCard.jsx';
+import LanguageSwitcher from './components/LanguageSwitcher.jsx';
 
 export default function ServicePage({ language }) {
   const copy = serviceOverviews[language];
   const home = language === 'hy' ? '/' : `/${language}/`;
-  const languageLabels = { hy: 'Հայերեն', ru: 'Русский', en: 'English' };
   return (
     <div className="min-h-screen bg-black text-white">
       <header className="border-b border-pink-500/20">
@@ -14,11 +14,7 @@ export default function ServicePage({ language }) {
           <a href={home} className="flex items-center gap-3 font-semibold text-white" aria-label="Solo Beauty">
             <LogoMark className="h-10 bg-pink-500" /><span>Solo Beauty</span>
           </a>
-          <nav aria-label="Language" className="flex gap-5 text-sm">
-            {Object.entries(serviceOverviews).filter(([code]) => code !== language).map(([code, page]) => (
-              <a key={code} href={page.path} hrefLang={code} className="hover:text-pink-500">{languageLabels[code]}</a>
-            ))}
-          </nav>
+          <LanguageSwitcher current={language} section="services" />
         </div>
       </header>
       <main className="max-w-4xl mx-auto px-6 py-12 sm:py-20">
