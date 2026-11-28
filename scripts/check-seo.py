@@ -40,14 +40,14 @@ class Page(HTMLParser):
         return [a for t, a in self.tags if t == tag and all(a.get(k) == v for k, v in attrs.items())]
 
 
-for language, path, phrase in [('hy', '/', 'Մեր Ծառայությունները'), ('ru', '/ru/', 'Услуги')]:
+for language, path, phrase in [('hy', '/', 'Մեր Ծառայությունները'), ('ru', '/ru/', 'Услуги'), ('en', '/en/', 'Our Services')]:
     page = Page((DIST / path.lstrip('/') / 'index.html').read_text())
     assert page.find('html')[0]['lang'] == language
     assert len(page.find('title')) == len(page.find('h1')) == 1
     assert phrase in ''.join(page.text)
     assert len(page.find('meta', name='description')) == 1
     assert page.find('link', rel='canonical') == [{'rel': 'canonical', 'href': ORIGIN + path}]
-    expected = {'hy': ORIGIN + '/', 'ru': ORIGIN + '/ru/', 'x-default': ORIGIN + '/'}
+    expected = {'hy': ORIGIN + '/', 'ru': ORIGIN + '/ru/', 'en': ORIGIN + '/en/', 'x-default': ORIGIN + '/'}
     assert {a['hreflang']: a['href'] for a in page.find('link', rel='alternate')} == expected
     assert page.find('meta', property='og:url')[0]['content'] == ORIGIN + path
     assert not page.find('meta', name='robots')
@@ -58,7 +58,7 @@ for language, path, phrase in [('hy', '/', 'Մեր Ծառայություննե�
     assert salon['telephone'] == '+37493000217'
     assert 'aggregateRating' not in salon and 'geo' not in salon and 'priceRange' not in salon
     assert len(salon['hasOfferCatalog']['itemListElement']) == 10
-    assert ('Պիրսինգ' if language == 'hy' else 'Пирсинг') in ''.join(page.text)
+    assert {'hy': 'Պիրսինգ', 'ru': 'Пирсинг', 'en': 'Piercing'}[language] in ''.join(page.text)
     assert graph[1]['inLanguage'] == language
     assert graph[1]['url'] == ORIGIN + path
     assert all(offer['itemOffered']['name'] in ''.join(page.text) for offer in salon['hasOfferCatalog']['itemListElement'])
@@ -67,6 +67,7 @@ for language, path, phrase in [('hy', '/', 'Մեր Ծառայություննե�
     assert len(page.find('a', href='#contact')) >= 13
     assert page.find('a', href='/ru/', hreflang='ru')
     assert page.find('a', href='/', hreflang='hy')
+    assert page.find('a', href='/en/', hreflang='en')
     assert not page.find('a', href='tel:+37453988')
     for tag, attrs in page.tags:
         asset = attrs.get('src', '') if tag in ('script', 'img') else attrs.get('href', '') if tag == 'link' and attrs.get('rel') in ('stylesheet', 'modulepreload', 'icon') else ''
@@ -90,16 +91,17 @@ assert latin.json[0]['@graph'][1]['inLanguage'] == 'hy-Latn'
 assert not latin.find('meta', name='robots')
 print('PASS /latin/services/: static Latin Armenian text, metadata, schema, links')
 
-service_paths = {'/hy/services/', '/ru/services/'}
+service_paths = {'/hy/services/', '/ru/services/', '/en/services/'}
 for path in sorted(service_paths):
     page = Page((DIST / path.lstrip('/') / 'index.html').read_text())
-    language = 'ru' if path.startswith('/ru/') else 'hy'
+    language = 'ru' if path.startswith('/ru/') else 'en' if path.startswith('/en/') else 'hy'
     assert page.find('html')[0]['lang'] == language
     assert len(page.find('title')) == len(page.find('h1')) == len(page.find('meta', name='description')) == 1
     assert page.find('link', rel='canonical') == [{'rel': 'canonical', 'href': ORIGIN + path}]
     alternate = {
         'hy': ORIGIN + '/hy/services/',
         'ru': ORIGIN + '/ru/services/',
+        'en': ORIGIN + '/en/services/',
         'x-default': ORIGIN + '/hy/services/',
     }
     assert {a['hreflang']: a['href'] for a in page.find('link', rel='alternate')} == alternate
@@ -111,15 +113,16 @@ for path in sorted(service_paths):
     assert salon['telephone'] == '+37493000217'
     assert salon['address']['streetAddress'] == 'Ռիժկովի փողոց 3/1'
     assert webpage['inLanguage'] == language and webpage['url'] == ORIGIN + path
-    assert page.find('a', href='/ru/' if language == 'ru' else '/')
-    assert ('Подробнее о Solo Beauty →' if language == 'ru' else 'Ավելին Solo Beauty-ի մասին →') in ''.join(page.text)
+    assert page.find('a', href={'hy': '/', 'ru': '/ru/', 'en': '/en/'}[language])
+    assert {'hy': 'Ավելին Solo Beauty-ի մասին →', 'ru': 'Подробнее о Solo Beauty →', 'en': 'More about Solo Beauty →'}[language] in ''.join(page.text)
     assert not page.find('a', href='https://apnt.app/solo_beauty')
     assert page.find('a', href='https://heyzine.com/flip-book/f73b8b1dcb.html')
     assert page.find('a', href='tel:+37493000217')
-    assert ('Մատնահարդարում' if language == 'hy' else 'Маникюр') in ''.join(page.text)
-    assert ('Մազերի ներկում' if language == 'hy' else 'Окрашивание') in ''.join(page.text)
-    assert ('Պիրսինգ' if language == 'hy' else 'Пирсинг') in ''.join(page.text)
-    assert page.find('a', href='/hy/services/' if language == 'ru' else '/ru/services/', hreflang='hy' if language == 'ru' else 'ru')
+    assert {'hy': 'Մատնահարդարում', 'ru': 'Маникюр', 'en': 'Manicures'}[language] in ''.join(page.text)
+    assert {'hy': 'Մազերի ներկում', 'ru': 'Окрашивание', 'en': 'Hair coloring'}[language] in ''.join(page.text)
+    assert {'hy': 'Պիրսինգ', 'ru': 'Пирсинг', 'en': 'Piercing'}[language] in ''.join(page.text)
+    for other in {'hy', 'ru', 'en'} - {language}:
+        assert page.find('a', href=f'/{other}/services/', hreflang=other)
     assert page.find('link', rel='stylesheet')
     for attrs in page.find('link', rel='stylesheet'):
         assert (DIST / attrs['href'].lstrip('/')).is_file()
@@ -146,13 +149,13 @@ card = Page((DIST / 'card/index.html').read_text())
 assert card.find('meta', name='robots')[0]['content'] == 'noindex, nofollow'
 assert not card.json
 sitemap = ElementTree.parse(DIST / 'sitemap.xml')
-expected_urls = {ORIGIN + '/', ORIGIN + '/ru/', ORIGIN + '/latin/services/'} | {ORIGIN + path for path in service_paths}
+expected_urls = {ORIGIN + '/', ORIGIN + '/ru/', ORIGIN + '/en/', ORIGIN + '/latin/services/'} | {ORIGIN + path for path in service_paths}
 assert {x.text for x in sitemap.findall('.//{*}loc')} == expected_urls
 source_sitemap = ElementTree.parse(ROOT / 'public/sitemap.xml')
 assert {x.text for x in source_sitemap.findall('.//{*}loc')} == expected_urls
 robots = RobotFileParser()
 robots.parse((DIST / 'robots.txt').read_text().splitlines())
 for bot in ('OAI-SearchBot', 'Googlebot', 'Bingbot', 'PerplexityBot'):
-    for path in ('/', '/ru/', '/card/', '/assets/example.js'):
+    for path in ('/', '/ru/', '/en/', '/card/', '/assets/example.js'):
         assert robots.can_fetch(bot, ORIGIN + path), (bot, path)
 print('PASS sitemap, search crawler rules, and cardholder noindex protection')

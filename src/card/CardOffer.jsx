@@ -7,6 +7,7 @@ import ustaDevLogo from '../assets/ustadev.svg';
 const languages = [
   { code: 'hy', label: 'Հայ' },
   { code: 'ru', label: 'РУ' },
+  { code: 'en', label: 'EN' },
 ];
 
 /* The logo PNG is dark ink on transparency, so it's used as a mask and

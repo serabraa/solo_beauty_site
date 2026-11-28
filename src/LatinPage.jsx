@@ -14,6 +14,7 @@ export default function LatinPage() {
           <nav aria-label="Language" className="flex gap-5 text-sm">
             <a href="/" hrefLang="hy" className="hover:text-pink-500">Հայերեն</a>
             <a href="/ru/" hrefLang="ru" className="hover:text-pink-500">Русский</a>
+            <a href="/en/" hrefLang="en" className="hover:text-pink-500">English</a>
           </nav>
         </div>
       </header>

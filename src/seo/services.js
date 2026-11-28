@@ -1,4 +1,21 @@
 export const serviceOverviews = {
+  en: {
+    path: '/en/services/',
+    title: 'Beauty services in Gyumri | Solo Beauty',
+    description: 'Explore Solo Beauty services in Gyumri: manicures, pedicures, hair coloring and styling, makeup, brows, lashes, hair removal, body treatments and piercing.',
+    heading: 'Beauty services in Gyumri',
+    intro: 'Explore Solo Beauty services and selected prices. The complete list is available in our price list.',
+    moreInfo: 'More about Solo Beauty', priceList: 'Complete price list', priceListDescription: 'See all services and prices', servicesLabel: 'Services',
+    services: [
+      ['Manicures and pedicures', 'A manicure with regular polish costs 2,000 AMD; gel polish costs 5,000–6,000 AMD. A pedicure with regular polish costs 6,000–7,000 AMD. Nail extensions and gel pedicures are also available.'],
+      ['Hair coloring and styling', "A simple women's haircut costs 1,500–4,000 AMD and a men's haircut costs 2,000–4,000 AMD. Styling, coloring, highlights and hair treatments are also available. Coloring prices exclude the cost of dye."],
+      ['Makeup', 'Makeup without false lashes costs 5,000 AMD; with false lashes, 6,000–7,000 AMD. See the price list for bridal makeup options and prices.'],
+      ['Brows and lashes', 'Brow shaping costs 1,000 AMD and brow tinting costs 1,500 AMD. Lash lamination and several extension styles are also available.'],
+      ['Hair removal and skin care', 'Hair removal options include waxing, sugaring, electrolysis and diode treatments. Facial services in the price list include ultrasonic cleansing and peels. Prices depend on the service and area.'],
+      ['Body treatments', 'Vacuum massage with RF lifting is available for different areas. One cavitation session costs 8,000 AMD.'],
+      ['Piercing', 'Piercing prices are available on request. The price list does not specify piercing types or conditions.'],
+    ],
+  },
   hy: {
     path: '/hy/services/',
     title: 'Գեղեցկության ծառայություններ Գյումրիում | Solo Beauty',

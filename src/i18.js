@@ -1,10 +1,12 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import i18next from "i18next";
+import english from './english.js';
 
 i18next.use(initReactI18next).init({
   fallbackLng: "hy",
   resources: {
+    en: { translation: english },
     hy: {
       translation: {
         siteTitle: "Solo Beauty — գեղեցկության սրահ Գյումրիում",

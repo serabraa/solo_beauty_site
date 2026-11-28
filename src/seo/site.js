@@ -10,6 +10,11 @@ export const pages = {
     title: 'Solo Beauty — салон красоты в Гюмри',
     description: 'Solo Beauty в Гюмри: стрижки, окрашивание, маникюр, педикюр, макияж, брови, ресницы и пирсинг. Адрес: ул. Рыжкова 3/1. Запись онлайн или по телефону +374 93 000217.',
   },
+  en: {
+    path: '/en/', locale: 'en_US',
+    title: 'Solo Beauty — beauty salon in Gyumri, Armenia',
+    description: 'Solo Beauty in Gyumri offers haircuts, hair coloring, manicures, pedicures, makeup, brows, lashes and piercing. Book online or call +374 93 000217.',
+  },
 };
 
 // Existing site facts only. Prices, coordinates and review aggregates need
@@ -47,7 +52,7 @@ export const business = {
 };
 
 export function languageForPath(path) {
-  return /^\/ru(?:\/|$)/.test(path) ? 'ru' : 'hy';
+  return /^\/ru(?:\/|$)/.test(path) ? 'ru' : /^\/en(?:\/|$)/.test(path) ? 'en' : 'hy';
 }
 
 export function structuredData(language, serviceNames) {

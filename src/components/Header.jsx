@@ -18,6 +18,7 @@ function Header() {
   const languages = [
     { code: "ru", label: "RU", flag: "🇷🇺", href: '/ru/' },
     { code: "hy", label: "AM", flag: "🇦🇲", href: '/' },
+    { code: "en", label: "EN", flag: "🇬🇧", href: '/en/' },
   ];
 
   return (
