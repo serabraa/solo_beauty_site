@@ -76,7 +76,7 @@ export function serviceSeoHead(language) {
     `<title>${escape(page.title)}</title>`,
     meta('name', 'description', page.description),
     `<link rel="canonical" href="${url}" />`,
-    ...['hy', 'ru'].map((lang) => `<link rel="alternate" hreflang="${lang}" href="${origin}${serviceOverviews[lang].path}" />`),
+    ...['hy', 'ru', 'en'].map((lang) => `<link rel="alternate" hreflang="${lang}" href="${origin}${serviceOverviews[lang].path}" />`),
     `<link rel="alternate" hreflang="x-default" href="${origin}${serviceOverviews.hy.path}" />`,
     meta('property', 'og:type', 'website'),
     meta('property', 'og:site_name', business.name),

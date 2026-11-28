@@ -7,6 +7,9 @@
     <loc>https://solobeauty.am/ru/</loc>
   </url>
   <url>
+    <loc>https://solobeauty.am/en/</loc>
+  </url>
+  <url>
     <loc>https://solobeauty.am/latin/services/</loc>
   </url>
   <url>
@@ -14,5 +17,8 @@
   </url>
   <url>
     <loc>https://solobeauty.am/ru/services/</loc>
+  </url>
+  <url>
+    <loc>https://solobeauty.am/en/services/</loc>
   </url>
 </urlset>

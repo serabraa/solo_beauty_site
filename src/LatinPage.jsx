@@ -2,6 +2,7 @@ import React from 'react';
 import LogoMark from './components/LogoMark';
 import { latinPage } from './seo/latin.js';
 import PriceListCard from './components/PriceListCard.jsx';
+import LanguageSwitcher from './components/LanguageSwitcher.jsx';
 
 export default function LatinPage() {
   return (
@@ -11,10 +12,7 @@ export default function LatinPage() {
           <a href="/" className="flex items-center gap-3 font-semibold text-white" aria-label="Solo Beauty">
             <LogoMark className="h-10 bg-pink-500" /><span>Solo Beauty</span>
           </a>
-          <nav aria-label="Language" className="flex gap-5 text-sm">
-            <a href="/" hrefLang="hy" className="hover:text-pink-500">Հայերեն</a>
-            <a href="/ru/" hrefLang="ru" className="hover:text-pink-500">Русский</a>
-          </nav>
+          <LanguageSwitcher current="latin" section="services" />
         </div>
       </header>
       <main className="max-w-4xl mx-auto px-6 py-12 sm:py-20">

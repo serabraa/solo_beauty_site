@@ -2,11 +2,11 @@ import React from 'react';
 import LogoMark from './components/LogoMark';
 import { serviceOverviews } from './seo/services.js';
 import PriceListCard from './components/PriceListCard.jsx';
+import LanguageSwitcher from './components/LanguageSwitcher.jsx';
 
 export default function ServicePage({ language }) {
   const copy = serviceOverviews[language];
-  const home = language === 'hy' ? '/' : '/ru/';
-  const other = language === 'hy' ? 'ru' : 'hy';
+  const home = language === 'hy' ? '/' : `/${language}/`;
   return (
     <div className="min-h-screen bg-black text-white">
       <header className="border-b border-pink-500/20">
@@ -14,9 +14,7 @@ export default function ServicePage({ language }) {
           <a href={home} className="flex items-center gap-3 font-semibold text-white" aria-label="Solo Beauty">
             <LogoMark className="h-10 bg-pink-500" /><span>Solo Beauty</span>
           </a>
-          <nav aria-label="Language" className="flex gap-5 text-sm">
-            <a href={serviceOverviews[other].path} hrefLang={other} className="hover:text-pink-500">{other === 'hy' ? 'Հայերեն' : 'Русский'}</a>
-          </nav>
+          <LanguageSwitcher current={language} section="services" />
         </div>
       </header>
       <main className="max-w-4xl mx-auto px-6 py-12 sm:py-20">
@@ -32,7 +30,7 @@ export default function ServicePage({ language }) {
             </div>
           ))}
         </section>
-        <p className="text-gray-300 mt-10">Solo Beauty, {language === 'hy' ? 'Գյումրի' : 'Гюмри'} · <a href="tel:+37493000217" className="text-pink-500">+374 93 000217</a></p>
+        <p className="text-gray-300 mt-10">Solo Beauty, {language === 'hy' ? 'Գյումրի' : language === 'ru' ? 'Гюмри' : 'Gyumri'} · <a href="tel:+37493000217" className="text-pink-500">+374 93 000217</a></p>
       </main>
     </div>
   );
