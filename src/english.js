@@ -6,6 +6,13 @@ export default {
   book: 'Book now',
   home: 'Home',
   gallery: 'Our Work',
+  team: {
+    title: 'Our Team',
+    intro: 'Meet the Solo Beauty team and Solo Barber.',
+    groupAlt: 'Group portrait of the Solo Beauty team',
+    groupCaption: 'The Solo Beauty team',
+    barberAlt: 'Portrait of Solo Barber',
+  },
   pricelist: 'Price List',
   service: {
     barber: "Men's Haircuts", barberDesc: 'Haircuts and barber services',

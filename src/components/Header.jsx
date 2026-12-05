@@ -10,8 +10,8 @@ function Header() {
   const navLinks = [
     { href: "#home", label: t("home") },
     { href: "#services", label: t("services") },
-    // { href: "#gallery", label: t("gallery") },
     { href: "#pricing", label: t("pricelist") },
+    { href: "#team", label: t("team.title") },
     { href: "#reviews", label: t("reviews.nav") },
     { href: "#contact", label: t("contact.title") },
   ];

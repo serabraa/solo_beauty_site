@@ -1,6 +1,6 @@
 import React from 'react'
 import Header from './components/Header'
-import Gallery from './components/Gallery'
+import Team from './components/Team'
 import Footer from './components/Footer'
 import Services from './components/Services'
 import Pricing from './components/Pricing'
@@ -16,8 +16,8 @@ const App =() => {
 
 
     <Services />
-    {/* <Gallery />   */}
     <Pricing />
+    <Team />
     <Reviews />
     <Contact />
     <Footer />
